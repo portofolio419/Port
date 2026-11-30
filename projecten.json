@@ -1,0 +1,46 @@
+{
+    "projecten": [
+        {
+            "titel": "Cisco Packet Tracer",
+            "samenvatting": "Een netwerk simuleren en het verschil onderzoeken tussen hubs en switches.",
+            "afbeelding": "sfeerbeeld_it_2.jpg",
+            "alt": "Netwerkapparatuur en verbindingen",
+            "link": "packet-tracer.html"
+        },
+        {
+            "titel": "Windows computerbeheer",
+            "samenvatting": "Oefeningen rond Windows-beheer, apparaten, schijven, gebruikers en services.",
+            "afbeelding": "sfeerbeeld_it_1.jpg",
+            "alt": "Computer voor Windows-beheer",
+            "link": "windows-beheer.html"
+        },
+        {
+            "titel": "VMware, Active Directory en DNS",
+            "samenvatting": "Werken met virtuele machines, een domeincontroller en DNS-instellingen.",
+            "afbeelding": "sfeerbeeld_it_2.jpg",
+            "alt": "Netwerkbekabeling en netwerkbeheer",
+            "link": "vmware-ad-dns.html"
+        },
+        {
+            "titel": "Linux en de terminal",
+            "samenvatting": "Oefenen met mappen, bestanden, commando's, pipes en logbestanden.",
+            "afbeelding": "sfeerbeeld_it_3.jpg",
+            "alt": "Terminal met programmeercode",
+            "link": "linux.html"
+        },
+        {
+            "titel": "Python programmeren",
+            "samenvatting": "Basisopdrachten met strings, lussen, voorwaarden en functies.",
+            "afbeelding": "sfeerbeeld_it_3.jpg",
+            "alt": "Laptop met code",
+            "link": "python.html"
+        },
+        {
+            "titel": "GitHub API",
+            "samenvatting": "Mijn openbare GitHub-repositories ophalen en tonen met de GitHub API.",
+            "afbeelding": "sfeerbeeld_it_1.jpg",
+            "alt": "Computer en technologie",
+            "link": "github-api.html"
+        }
+    ]
+}
