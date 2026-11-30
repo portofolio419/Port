@@ -2,7 +2,7 @@ const melding = document.getElementById("melding");
 const lijst = document.getElementById("projecten");
 const sjabloon = document.getElementById("sjabloon");
 
-fetch("json/projecten.json")
+fetch("projecten.json")
     .then(response => {
         if (response.ok) {
             return response.json();
