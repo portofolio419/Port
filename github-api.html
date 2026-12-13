@@ -5,71 +5,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@layer base {
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+}
+</style>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#172A46">
 
 <title>GitHub API — Sarkis</title>
 <meta name="description" content="Mijn openbare GitHub-repositories ophalen en tonen met de GitHub API.">
 
-<script defer src="github.js"></script>
-<script defer src="menu.js"></script>
+<script defer src="js/github.js"></script>
+<script defer src="js/menu.js"></script>
+<script defer src="js/dark-mode.js"></script>
+<script defer src="js/script.js"></script>
+<link rel="canonical" href="https://sarkis-galstyan.netlify.app/github-api.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:site_name" content="Sarkis Galstyan">
+<meta property="og:title" content="GitHub API — Sarkis Galstyan">
+<meta property="og:description" content="Mijn openbare GitHub-repositories ophalen en tonen met de GitHub API.">
+<meta property="og:url" content="https://sarkis-galstyan.netlify.app/github-api.html">
+<meta property="og:image" content="https://sarkis-galstyan.netlify.app/images/delen-1200x630.jpg">
+<meta property="og:image:alt" content="Sarkis Galstyan, student systeem- en netwerkbeheer, portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "GitHub API",
+  "description": "Mijn openbare GitHub-repositories ophalen en tonen met de GitHub API.",
+  "url": "https://sarkis-galstyan.netlify.app/github-api.html",
+  "image": "https://sarkis-galstyan.netlify.app/images/sfeerbeeld-it-1.webp",
+  "inLanguage": "nl-BE",
+  "author": {
+    "@type": "Person",
+    "name": "Sarkis Galstyan",
+    "url": "https://sarkis-galstyan.netlify.app/"
+  }
+}
+</script>
 </head>
-<body class="min-h-screen bg-[#172A46] text-white">
+<body class="min-h-screen bg-slate-50 dark:bg-[#172A46] text-slate-900 dark:text-white">
 
-<header class="border-b border-sky-400">
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2 focus:text-blue-800 focus-visible:outline-2 focus-visible:outline-sky-700">Ga naar de inhoud</a>
+
+<header class="border-b border-sky-700 dark:border-sky-400">
 <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
 <a class="text-xl font-bold" href="index.html">Portfolio — Sarkis</a>
+<button type="button" id="modus-knop" class="rounded-lg border border-sky-700 px-3 py-2 text-sm hover:bg-sky-100 dark:border-sky-300 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300">Donkere modus</button>
 <input type="checkbox" id="menu-knop" class="peer sr-only">
-<label for="menu-knop" class="cursor-pointer rounded-lg border border-sky-300 px-3 py-2 md:hidden">Menu</label>
+<label for="menu-knop" class="cursor-pointer rounded-lg border border-sky-700 dark:border-sky-300 px-3 py-2 md:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-700">Menu</label>
 <nav aria-label="Hoofdmenu" class="hidden w-full peer-checked:block md:block md:w-auto">
 <ul class="flex flex-col gap-2 md:flex-row md:items-center">
-<li><a class="block rounded-lg px-3 py-2 hover:bg-blue-800" href="index.html">Home</a></li>
+<li><a class="block rounded-lg px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="index.html">Home</a></li>
 <li class="group relative">
-<a class="block rounded-lg px-3 py-2 hover:bg-blue-800" href="portfolio.html">Portfolio</a>
-<ul class="hidden rounded-lg bg-slate-800 p-2 md:absolute md:left-0 md:top-full md:z-20 md:min-w-56 md:shadow-lg group-hover:block group-focus-within:block">
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="packet-tracer.html">Cisco Packet Tracer</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="windows-beheer.html">Windows computerbeheer</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="vmware-ad-dns.html">VMware, AD en DNS</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="linux.html">Linux</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="python.html">Python</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="github-api.html">GitHub API</a></li>
+<a class="block rounded-lg px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="portfolio.html">Portfolio</a>
+<ul class="hidden max-md:block rounded-lg bg-white dark:bg-slate-800 p-2 md:absolute md:left-0 md:top-full md:z-20 md:min-w-56 md:shadow-lg group-hover:block">
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="packet-tracer.html">Cisco Packet Tracer</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="windows-beheer.html">Windows computerbeheer</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="vmware-ad-dns.html">VMware, AD en DNS</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="linux.html">Linux</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="python.html">Python</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="github-api.html">GitHub API</a></li>
 </ul>
 </li>
-<li><a class="block rounded-lg px-3 py-2 hover:bg-blue-800" href="contact.html">Contact</a></li>
+<li><a class="block rounded-lg px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="contact.html">Contact</a></li>
 </ul>
 </nav>
 </div>
 </header>
 
-<main class="mx-auto max-w-6xl px-4 py-8">
+<main id="inhoud" class="mx-auto max-w-6xl px-4 py-8">
 
 <h1 class="mb-5 text-3xl font-bold">GitHub API</h1>
-<article class="rounded-xl bg-white p-6 text-slate-800">
-<img src="sfeerbeeld_it_1.jpg" width="900" height="500" alt="Computer en technologie" class="mb-5 aspect-video w-full rounded-lg object-cover">
+<article class="rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 p-6 text-slate-800 dark:text-slate-100">
+<img src="images/sfeerbeeld-it-1.webp" width="670" height="594" alt="Een computer met een verlichte, open behuizing en een monitor op een bureau" class="mb-5 aspect-video w-full rounded-lg object-cover">
 <h2 class="mb-3 text-2xl font-bold">Over dit project</h2>
 <p>Mijn openbare GitHub-repositories ophalen en tonen met de GitHub API.</p>
-<p class="mt-4">Tijdens dit project oefende ik met de leerstof uit mijn opleiding systeem- en netwerkbeheer. Ik leerde de verschillende stappen uitvoeren, testen en problemen oplossen.</p>
+<p class="mt-4">De pagina vraagt de gegevens rechtstreeks aan GitHub op. Daardoor verschijnt een nieuwe openbare repository vanzelf in de lijst, zonder dat ik de HTML aanpas.</p>
 </article>
 
-<section class="mt-8 rounded-xl bg-white p-6 text-slate-800">
+<section class="mt-8 rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 p-6 text-slate-800 dark:text-slate-100">
 <h2 class="mb-3 text-2xl font-bold">Mijn GitHub-repositories</h2>
 <p id="melding" class="mb-4" aria-live="polite">Even geduld… De gegevens worden geladen.</p>
 <div id="lijst" class="grid gap-4 sm:grid-cols-2"></div>
 <template id="sjabloon">
-<article class="rounded-lg border border-slate-200 p-4">
+<article class="rounded-lg border border-slate-200 dark:border-slate-600 p-4">
 <h3 class="font-bold" data-veld="naam"></h3>
 <p data-veld="beschrijving"></p>
-<p class="text-sm text-slate-600" data-veld="taal"></p>
-<a data-veld="link" class="text-blue-700 underline" target="_blank" rel="noopener">Bekijk op GitHub</a>
+<p class="text-sm text-slate-600 dark:text-slate-300" data-veld="taal"></p>
+<a data-veld="link" class="text-blue-700 dark:text-sky-300 underline" target="_blank" rel="noopener noreferrer">Bekijk op GitHub</a>
 </article>
 </template>
-<p class="mt-4 text-sm">Bron: <a class="text-blue-700 underline" href="https://github.com/portofolio419?tab=repositories" target="_blank" rel="noopener">GitHub</a></p>
+<p class="mt-4 text-sm">Bron: <a class="text-blue-700 dark:text-sky-300 underline" href="https://github.com/portofolio419?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </section>
 
-<p class="mt-6"><a class="text-sky-300 underline" href="portfolio.html">Terug naar mijn projecten</a></p>
+<p class="mt-6"><a class="text-sky-800 dark:text-sky-300 underline" href="portfolio.html">Terug naar mijn projecten</a></p>
 
 </main>
 
-<footer class="mt-12 border-t border-sky-400 py-6 text-center text-sm text-slate-300">
-<p>&copy; 2026 Sarkis — Portfolio</p>
+<footer class="mt-12 border-t border-sky-700 dark:border-sky-400 py-6 text-center text-sm text-slate-700 dark:text-slate-300">
+<p>&copy; <span data-jaar>2026</span> Sarkis Galstyan — Portfolio</p>
 </footer>
 
 </body>

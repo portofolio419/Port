@@ -1,0 +1,58 @@
+{
+    "projecten": [
+        {
+            "titel": "Cisco Packet Tracer",
+            "samenvatting": "Een netwerk simuleren en het verschil onderzoeken tussen hubs en switches.",
+            "afbeelding": "images/sfeerbeeld-it-2.webp",
+            "alt": "Close-up van blauwe netwerkkabels in een switch met brandende lampjes",
+            "link": "packet-tracer.html",
+            "breedte": 658,
+            "hoogte": 594
+        },
+        {
+            "titel": "Windows computerbeheer",
+            "samenvatting": "Oefeningen rond Windows-beheer, apparaten, schijven, gebruikers en services.",
+            "afbeelding": "images/sfeerbeeld-it-1.webp",
+            "alt": "Een computer met een verlichte, open behuizing en een monitor op een bureau",
+            "link": "windows-beheer.html",
+            "breedte": 670,
+            "hoogte": 594
+        },
+        {
+            "titel": "VMware, Active Directory en DNS",
+            "samenvatting": "Werken met virtuele machines, een domeincontroller en DNS-instellingen.",
+            "afbeelding": "images/sfeerbeeld-it-2.webp",
+            "alt": "Close-up van blauwe netwerkkabels in een switch met brandende lampjes",
+            "link": "vmware-ad-dns.html",
+            "breedte": 658,
+            "hoogte": 594
+        },
+        {
+            "titel": "Linux en de terminal",
+            "samenvatting": "Oefenen met mappen, bestanden, commando's, pipes en logbestanden.",
+            "afbeelding": "images/sfeerbeeld-it-3.webp",
+            "alt": "Een laptop met programmeercode op het scherm",
+            "link": "linux.html",
+            "breedte": 671,
+            "hoogte": 594
+        },
+        {
+            "titel": "Python programmeren",
+            "samenvatting": "Basisopdrachten met strings, lussen, voorwaarden en functies.",
+            "afbeelding": "images/sfeerbeeld-it-3.webp",
+            "alt": "Een laptop met programmeercode op het scherm",
+            "link": "python.html",
+            "breedte": 671,
+            "hoogte": 594
+        },
+        {
+            "titel": "GitHub API",
+            "samenvatting": "Mijn openbare GitHub-repositories ophalen en tonen met de GitHub API.",
+            "afbeelding": "images/sfeerbeeld-it-1.webp",
+            "alt": "Een computer met een verlichte, open behuizing en een monitor op een bureau",
+            "link": "github-api.html",
+            "breedte": 670,
+            "hoogte": 594
+        }
+    ]
+}

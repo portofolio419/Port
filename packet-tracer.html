@@ -5,56 +5,119 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@layer base {
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+}
+</style>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#172A46">
 
 <title>Cisco Packet Tracer — Sarkis</title>
 <meta name="description" content="Een netwerk simuleren en het verschil onderzoeken tussen hubs en switches.">
 
 
-<script defer src="menu.js"></script>
+<script defer src="js/menu.js"></script>
+<script defer src="js/dark-mode.js"></script>
+<script defer src="js/script.js"></script>
+<link rel="canonical" href="https://sarkis-galstyan.netlify.app/packet-tracer.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:site_name" content="Sarkis Galstyan">
+<meta property="og:title" content="Cisco Packet Tracer — Sarkis Galstyan">
+<meta property="og:description" content="Een netwerk simuleren en het verschil onderzoeken tussen hubs en switches.">
+<meta property="og:url" content="https://sarkis-galstyan.netlify.app/packet-tracer.html">
+<meta property="og:image" content="https://sarkis-galstyan.netlify.app/images/delen-1200x630.jpg">
+<meta property="og:image:alt" content="Sarkis Galstyan, student systeem- en netwerkbeheer, portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Cisco Packet Tracer",
+  "description": "Een netwerk simuleren en het verschil onderzoeken tussen hubs en switches.",
+  "url": "https://sarkis-galstyan.netlify.app/packet-tracer.html",
+  "image": "https://sarkis-galstyan.netlify.app/images/sfeerbeeld-it-2.webp",
+  "inLanguage": "nl-BE",
+  "author": {
+    "@type": "Person",
+    "name": "Sarkis Galstyan",
+    "url": "https://sarkis-galstyan.netlify.app/"
+  }
+}
+</script>
 </head>
-<body class="min-h-screen bg-[#172A46] text-white">
+<body class="min-h-screen bg-slate-50 dark:bg-[#172A46] text-slate-900 dark:text-white">
 
-<header class="border-b border-sky-400">
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2 focus:text-blue-800 focus-visible:outline-2 focus-visible:outline-sky-700">Ga naar de inhoud</a>
+
+<header class="border-b border-sky-700 dark:border-sky-400">
 <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
 <a class="text-xl font-bold" href="index.html">Portfolio — Sarkis</a>
+<button type="button" id="modus-knop" class="rounded-lg border border-sky-700 px-3 py-2 text-sm hover:bg-sky-100 dark:border-sky-300 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300">Donkere modus</button>
 <input type="checkbox" id="menu-knop" class="peer sr-only">
-<label for="menu-knop" class="cursor-pointer rounded-lg border border-sky-300 px-3 py-2 md:hidden">Menu</label>
+<label for="menu-knop" class="cursor-pointer rounded-lg border border-sky-700 dark:border-sky-300 px-3 py-2 md:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-700">Menu</label>
 <nav aria-label="Hoofdmenu" class="hidden w-full peer-checked:block md:block md:w-auto">
 <ul class="flex flex-col gap-2 md:flex-row md:items-center">
-<li><a class="block rounded-lg px-3 py-2 hover:bg-blue-800" href="index.html">Home</a></li>
+<li><a class="block rounded-lg px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="index.html">Home</a></li>
 <li class="group relative">
-<a class="block rounded-lg px-3 py-2 hover:bg-blue-800" href="portfolio.html">Portfolio</a>
-<ul class="hidden rounded-lg bg-slate-800 p-2 md:absolute md:left-0 md:top-full md:z-20 md:min-w-56 md:shadow-lg group-hover:block group-focus-within:block">
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="packet-tracer.html">Cisco Packet Tracer</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="windows-beheer.html">Windows computerbeheer</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="vmware-ad-dns.html">VMware, AD en DNS</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="linux.html">Linux</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="python.html">Python</a></li>
-<li><a class="block rounded px-3 py-2 hover:bg-blue-800" href="github-api.html">GitHub API</a></li>
+<a class="block rounded-lg px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="portfolio.html">Portfolio</a>
+<ul class="hidden max-md:block rounded-lg bg-white dark:bg-slate-800 p-2 md:absolute md:left-0 md:top-full md:z-20 md:min-w-56 md:shadow-lg group-hover:block">
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="packet-tracer.html">Cisco Packet Tracer</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="windows-beheer.html">Windows computerbeheer</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="vmware-ad-dns.html">VMware, AD en DNS</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="linux.html">Linux</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="python.html">Python</a></li>
+<li><a class="block rounded px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="github-api.html">GitHub API</a></li>
 </ul>
 </li>
-<li><a class="block rounded-lg px-3 py-2 hover:bg-blue-800" href="contact.html">Contact</a></li>
+<li><a class="block rounded-lg px-3 py-2 hover:bg-sky-100 dark:hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300" href="contact.html">Contact</a></li>
 </ul>
 </nav>
 </div>
 </header>
 
-<main class="mx-auto max-w-6xl px-4 py-8">
+<main id="inhoud" class="mx-auto max-w-6xl px-4 py-8">
 
 <h1 class="mb-5 text-3xl font-bold">Cisco Packet Tracer</h1>
-<article class="rounded-xl bg-white p-6 text-slate-800">
-<img src="sfeerbeeld_it_2.jpg" width="900" height="500" alt="Netwerkapparatuur en verbindingen" class="mb-5 aspect-video w-full rounded-lg object-cover">
+<article class="rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 p-6 text-slate-800 dark:text-slate-100">
+<section aria-labelledby="slideshow-titel" class="mb-5">
+<h2 id="slideshow-titel" class="mb-3 text-2xl font-bold">Beelden bij dit project</h2>
+<div tabindex="0" role="region" aria-label="Afbeeldingen bij het Packet Tracer-project" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-lg border border-slate-300 motion-reduce:scroll-auto dark:border-slate-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300">
+<figure id="dia-1" class="w-full shrink-0 snap-center">
+<img src="images/sfeerbeeld-it-1.webp" alt="Een computer met een verlichte, open behuizing en een monitor op een bureau" width="670" height="594" class="aspect-video w-full object-cover">
+<figcaption class="p-3 text-sm text-slate-700 dark:text-slate-300">Dia 1 van 3: een computer als opstelling om netwerken te testen</figcaption>
+</figure>
+<figure id="dia-2" class="w-full shrink-0 snap-center">
+<img src="images/sfeerbeeld-it-2.webp" alt="Close-up van blauwe netwerkkabels in een switch met brandende lampjes" loading="lazy" width="658" height="594" class="aspect-video w-full object-cover">
+<figcaption class="p-3 text-sm text-slate-700 dark:text-slate-300">Dia 2 van 3: kabels in een switch</figcaption>
+</figure>
+<figure id="dia-3" class="w-full shrink-0 snap-center">
+<img src="images/sfeerbeeld-it-3.webp" alt="Een laptop met programmeercode op het scherm" loading="lazy" width="671" height="594" class="aspect-video w-full object-cover">
+<figcaption class="p-3 text-sm text-slate-700 dark:text-slate-300">Dia 3 van 3: een laptop om het netwerk te beheren</figcaption>
+</figure>
+</div>
+<nav aria-label="Kies een afbeelding" class="mt-3 flex justify-center gap-2">
+<a href="#dia-1" class="flex size-10 items-center justify-center rounded-full bg-slate-200 text-slate-900 hover:bg-slate-300 dark:bg-slate-600 dark:text-white dark:hover:bg-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300"><span class="sr-only">Dia </span>1</a>
+<a href="#dia-2" class="flex size-10 items-center justify-center rounded-full bg-slate-200 text-slate-900 hover:bg-slate-300 dark:bg-slate-600 dark:text-white dark:hover:bg-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300"><span class="sr-only">Dia </span>2</a>
+<a href="#dia-3" class="flex size-10 items-center justify-center rounded-full bg-slate-200 text-slate-900 hover:bg-slate-300 dark:bg-slate-600 dark:text-white dark:hover:bg-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:focus-visible:outline-sky-300"><span class="sr-only">Dia </span>3</a>
+</nav>
+</section>
 <h2 class="mb-3 text-2xl font-bold">Over dit project</h2>
 <p>Een netwerk simuleren en het verschil onderzoeken tussen hubs en switches.</p>
-<p class="mt-4">Tijdens dit project oefende ik met de leerstof uit mijn opleiding systeem- en netwerkbeheer. Ik leerde de verschillende stappen uitvoeren, testen en problemen oplossen.</p>
+<p class="mt-4">In een gesimuleerd netwerk vergelijk je goed wat er met het verkeer gebeurt: een hub stuurt alles naar elke poort, een switch stuurt gericht door naar de juiste ontvanger.</p>
 </article>
 
-<p class="mt-6"><a class="text-sky-300 underline" href="portfolio.html">Terug naar mijn projecten</a></p>
+<p class="mt-6"><a class="text-sky-800 dark:text-sky-300 underline" href="portfolio.html">Terug naar mijn projecten</a></p>
 
 </main>
 
-<footer class="mt-12 border-t border-sky-400 py-6 text-center text-sm text-slate-300">
-<p>&copy; 2026 Sarkis — Portfolio</p>
+<footer class="mt-12 border-t border-sky-700 dark:border-sky-400 py-6 text-center text-sm text-slate-700 dark:text-slate-300">
+<p>&copy; <span data-jaar>2026</span> Sarkis Galstyan — Portfolio</p>
 </footer>
 
 </body>
